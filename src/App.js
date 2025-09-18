@@ -2,7 +2,7 @@ import { useState } from "react";
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
-  const names = ["John", "Emma", "Sophia", "Michael", "Olivia", "Liam", "Ava"];
+  const names = ["Niha", "John", "Emma", "Sophia", "Michael", "Olivia", "Liam", "Ava"];
 
   const filteredNames = names.filter((name) =>
     name.toLowerCase().includes(searchTerm.toLowerCase())
