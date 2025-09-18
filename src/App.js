@@ -1,13 +1,28 @@
+import { useState } from "react";
+
 function App() {
-  const students = ["Niharika", "Emma", "Sophia", "Michael", "Olivia"];
+  const [searchTerm, setSearchTerm] = useState("");
+  const names = ["John", "Emma", "Sophia", "Michael", "Olivia", "Liam", "Ava"];
+
+  const filteredNames = names.filter((name) =>
+    name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
-    <div style={{ textAlign: 'center', marginTop: '40px' }}>
-      <h1>Student List</h1>
-      <ul style={{ listStyle: 'none', padding: 0 }}>
-        {students.map((student, index) => (
-          <li key={index} style={{ padding: '5px 0' }}>
-            {student}
+    <div style={{ textAlign: "center", marginTop: "40px" }}>
+      <h1>Search Filter Example</h1>
+      <input
+        type="text"
+        placeholder="Search names..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        style={{ padding: "5px", marginBottom: "20px" }}
+      />
+
+      <ul style={{ listStyle: "none", padding: 0 }}>
+        {filteredNames.map((name, index) => (
+          <li key={index} style={{ padding: "5px 0" }}>
+            {name}
           </li>
         ))}
       </ul>
